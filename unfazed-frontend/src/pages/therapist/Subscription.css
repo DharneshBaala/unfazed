@@ -1,0 +1,274 @@
+
+/* MAIN PAGE */
+.subscription-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 32px;
+  background: #f8f7fc;
+  color: #292542;
+}
+
+/* HEADER */
+.subscription-header {
+  margin-bottom: 28px;
+}
+
+.subscription-header h1 {
+  margin: 0 0 8px;
+  color: #292542;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subscription-header p {
+  margin: 0;
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* NOTIFICATIONS */
+.subscription-error,
+.subscription-success {
+  padding: 13px 16px;
+  margin: 16px 0;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.subscription-error {
+  color: #a12b2b;
+  background: #fff0f0;
+  border: 1px solid #f3d3d3;
+}
+
+.subscription-success {
+  color: #267345;
+  background: #edf9f1;
+  border: 1px solid #d2ecd9;
+}
+
+/* CURRENT SUBSCRIPTION */
+.current-subscription {
+  padding: 23px 25px;
+  margin-bottom: 26px;
+  background: #f0eafa;
+  border: 1px solid #e0d1f7;
+  border-left: 5px solid #8038ed;
+  border-radius: 12px;
+}
+
+.current-subscription h3 {
+  margin: 0 0 15px;
+  color: #54249a;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.current-subscription p {
+  margin: 8px 0;
+  color: #514568;
+  font-size: 14px;
+}
+
+/* BILLING CYCLE */
+.billing-cycle-selector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  padding: 5px;
+  margin: 25px auto 30px;
+  background: #eeeaf5;
+  border: 1px solid #e5deef;
+  border-radius: 10px;
+}
+
+.billing-cycle-selector button {
+  min-width: 115px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #777080;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.billing-cycle-selector button.active {
+  background: #8038ed;
+  color: #ffffff;
+  box-shadow: 0 3px 9px rgba(128, 56, 237, 0.2);
+}
+
+.billing-cycle-selector button:hover:not(.active) {
+  color: #8038ed;
+}
+
+/* SUBSCRIPTION GRID */
+.subscription-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+  align-items: stretch;
+}
+
+/* SUBSCRIPTION CARD */
+.subscription-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #ebe7f3;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(49, 31, 82, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subscription-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(49, 31, 82, 0.09);
+}
+
+.subscription-card h2 {
+  margin: 0 0 12px;
+  color: #342750;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.subscription-card > p {
+  min-height: 42px;
+  margin: 0;
+  color: #77738b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.subscription-card h3 {
+  margin: 22px 0 8px;
+  color: #8038ed;
+  font-size: 25px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* PLAN LIMITS */
+.subscription-limits {
+  padding: 17px 0;
+  margin-top: 16px;
+  border-top: 1px solid #eeeaf4;
+  border-bottom: 1px solid #eeeaf4;
+}
+
+.subscription-limits p {
+  margin: 0 0 11px;
+  color: #625b72;
+  font-size: 13px;
+}
+
+.subscription-limits p:last-child {
+  margin-bottom: 0;
+}
+
+/* FEATURES */
+.subscription-features {
+  padding-top: 18px;
+  flex: 1;
+}
+
+.subscription-features h4 {
+  margin: 0 0 14px;
+  color: #342750;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.subscription-features p {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 11px;
+  color: #625b72;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* PLAN BUTTON */
+.subscription-button {
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 8px;
+  background: #8038ed;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.subscription-button:hover:not(:disabled) {
+  background: #6e2bd4;
+  transform: translateY(-1px);
+}
+
+.subscription-button:disabled {
+  background: #e9e3f2;
+  color: #777080;
+  cursor: not-allowed;
+  opacity: 1;
+  transform: none;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .subscription-page {
+    padding: 25px;
+  }
+
+  .subscription-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .subscription-page {
+    padding: 18px;
+  }
+
+  .subscription-header h1 {
+    font-size: 24px;
+  }
+
+  .subscription-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .subscription-card {
+    padding: 22px;
+  }
+
+  .billing-cycle-selector {
+    width: 100%;
+  }
+
+  .billing-cycle-selector button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .current-subscription {
+    padding: 19px;
+  }
+}

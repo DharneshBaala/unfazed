@@ -1,0 +1,262 @@
+
+/* MAIN CONTAINER */
+
+.therapist-intakes {
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px;
+  background: #f7f4fc;
+  color: #292542;
+}
+
+/* HEADER */
+
+.therapist-intakes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.therapist-intakes-header h1 {
+  color: #292542;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.therapist-intakes-header p {
+  color: #77738b;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.intakes-count {
+  background: #eee7fc;
+  color: #8038ed;
+  padding: 10px 17px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* INTAKE LIST */
+
+.intakes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* INTAKE CARD */
+
+.intake-review-card {
+  background: #ffffff;
+  border: 1px solid #ece7f5;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 4px 15px rgba(65, 40, 100, 0.04);
+  transition: box-shadow 0.25s ease;
+}
+
+.intake-review-card:hover {
+  box-shadow: 0 9px 24px rgba(65, 40, 100, 0.08);
+}
+
+/* CLIENT HEADER */
+
+.intake-review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #f0edf5;
+}
+
+.intake-review-header h2 {
+  color: #292542;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.intake-review-header p {
+  color: #77738b;
+  font-size: 13px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+/* STATUS BADGES */
+
+.intake-review-status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.intake-review-status.submitted {
+  background: #e6f7ed;
+  color: #218653;
+}
+
+.intake-review-status.draft {
+  background: #fff4df;
+  color: #b7791f;
+}
+
+/* INTAKE DETAILS */
+
+.intake-review-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  padding: 25px 0;
+}
+
+.intake-review-details > div {
+  padding: 17px;
+  background: #faf9fd;
+  border: 1px solid #f0edf5;
+  border-radius: 12px;
+}
+
+.intake-review-details h3 {
+  color: #8038ed;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.intake-review-details p {
+  color: #55516a;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* DIGITAL CONSENT */
+
+.intake-consent-review {
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #f8f5ff;
+  border: 1px solid #e9ddfc;
+  border-radius: 14px;
+}
+
+.intake-consent-review h3 {
+  color: #8038ed;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 15px;
+}
+
+.intake-consent-review p {
+  color: #55516a;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.intake-consent-review strong {
+  color: #292542;
+}
+
+/* UPDATED DATE */
+
+.intake-review-date {
+  border-top: 1px solid #f0edf5;
+  padding-top: 16px;
+  color: #9993aa;
+  font-size: 12px;
+}
+
+/* EMPTY STATE */
+
+.intakes-empty {
+  text-align: center;
+  padding: 60px 25px;
+  background: #ffffff;
+  border: 1px solid #ece7f5;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(65, 40, 100, 0.04);
+}
+
+.intakes-empty h2 {
+  color: #292542;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.intakes-empty p {
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ERROR */
+
+.intakes-error {
+  background: #fff0f0;
+  color: #c0392b;
+  border: 1px solid #f5caca;
+  padding: 13px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .therapist-intakes {
+    padding: 22px;
+  }
+
+  .intake-review-details {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 650px) {
+  .therapist-intakes {
+    padding: 18px;
+  }
+
+  .therapist-intakes-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .therapist-intakes-header h1 {
+    font-size: 24px;
+  }
+
+  .intake-review-card {
+    padding: 19px;
+  }
+
+  .intake-review-details {
+    grid-template-columns: 1fr;
+  }
+
+  .intake-review-header {
+    flex-direction: column;
+  }
+
+  .intake-consent-review {
+    padding: 16px;
+  }
+}

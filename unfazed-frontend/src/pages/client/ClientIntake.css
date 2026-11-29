@@ -1,0 +1,271 @@
+
+/* =====================================
+   UNFAZED - CLIENT INTAKE
+===================================== */
+
+.client-intake {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 35px;
+  color: #302044;
+}
+
+/* Header */
+
+.client-intake-header {
+  margin-bottom: 28px;
+}
+
+.client-intake-header h1 {
+  margin-bottom: 10px;
+  color: #241342;
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.client-intake-header p {
+  color: #817693;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Main card */
+
+.client-intake-card {
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #eee5ff;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(91, 33, 182, 0.06);
+}
+
+/* Intake status */
+
+.intake-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: #817693;
+  font-size: 14px;
+}
+
+.intake-status span {
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.intake-status .draft {
+  background: #fff4dc;
+  color: #a16207;
+}
+
+.intake-status .submitted {
+  background: #ecfdf3;
+  color: #15803d;
+}
+
+/* Form fields */
+
+.intake-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.intake-field label {
+  color: #39245e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.intake-field textarea,
+.intake-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 15px;
+
+  border: 1px solid #e5dcf5;
+  border-radius: 10px;
+
+  background: #fcfaff;
+  color: #302044;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.intake-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.intake-field textarea::placeholder {
+  color: #a49ab3;
+}
+
+.intake-field textarea:focus,
+.intake-field select:focus {
+  border-color: #8b5cf6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+}
+
+/* Action buttons */
+
+.intake-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.intake-actions button {
+  min-height: 46px;
+  padding: 12px 23px;
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Save draft button */
+
+.intake-actions button:first-child {
+  background: #f1eaff;
+  color: #6d28d9;
+}
+
+.intake-actions button:first-child:hover:not(:disabled) {
+  background: #e8dcff;
+}
+
+/* Submit button */
+
+.intake-actions button:last-child {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.intake-actions button:last-child:hover:not(:disabled) {
+  background: #6d28d9;
+  box-shadow: 0 5px 15px rgba(124, 58, 237, 0.2);
+  transform: translateY(-1px);
+}
+
+.intake-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Error and success messages */
+
+.intake-error,
+.intake-success {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.intake-error {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+}
+
+.intake-success {
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+/* Digital consent section */
+
+.intake-consent {
+  margin-top: 25px;
+  padding: 20px;
+
+  background: #f8f4ff;
+  border: 1px solid #e5d8ff;
+  border-radius: 12px;
+}
+
+.intake-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  color: #55436e;
+  font-size: 14px;
+  line-height: 1.7;
+
+  cursor: pointer;
+}
+
+.intake-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+/* Responsive design */
+
+@media (max-width: 700px) {
+  .client-intake {
+    padding: 22px 16px;
+  }
+
+  .client-intake-card {
+    padding: 24px 20px;
+  }
+
+  .client-intake-header h1 {
+    font-size: 25px;
+  }
+
+  .intake-actions {
+    flex-direction: column;
+  }
+
+  .intake-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .client-intake {
+    padding: 16px 12px;
+  }
+
+  .client-intake-card {
+    padding: 19px 15px;
+  }
+
+  .client-intake-header h1 {
+    font-size: 22px;
+  }
+}

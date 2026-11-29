@@ -1,0 +1,197 @@
+
+.admin-dashboard {
+  width: 100%;
+}
+
+.admin-dashboard-header {
+  margin-bottom: 35px;
+}
+
+.admin-dashboard-header h1 {
+  margin: 0 0 10px;
+  color: #172554;
+  font-size: 30px;
+}
+
+.admin-dashboard-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.admin-stat-card {
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(23, 37, 84, 0.04);
+}
+
+.admin-stat-card h3 {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-stat-card p {
+  margin: 0;
+  color: #172554;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.admin-stat-card.blue {
+  border-top: 4px solid #2563eb;
+}
+
+.admin-stat-card.orange {
+  border-top: 4px solid #f59e0b;
+}
+
+.admin-stat-card.green {
+  border-top: 4px solid #16a34a;
+}
+
+.admin-stat-card.purple {
+  border-top: 4px solid #9333ea;
+}
+
+.admin-loading {
+  padding: 40px;
+  color: #64748b;
+  text-align: center;
+}
+
+.admin-dashboard-error {
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 1100px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dashboard-header h1 {
+    font-size: 25px;
+  }
+}
+
+
+/* Recent Therapist Registrations */
+
+.admin-recent-section {
+  margin-top: 35px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.admin-recent-header {
+  margin-bottom: 20px;
+}
+
+.admin-recent-header h2 {
+  color: #172554;
+  font-size: 20px;
+  margin-bottom: 7px;
+}
+
+.admin-recent-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-recent-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-recent-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+}
+
+.admin-recent-table th,
+.admin-recent-table td {
+  padding: 15px 18px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 14px;
+}
+
+.admin-recent-table th {
+  background: #f8faff;
+  color: #172554;
+  font-weight: 600;
+}
+
+.admin-recent-table td {
+  color: #475569;
+}
+
+.admin-recent-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.admin-recent-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-recent-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-recent-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-recent-status.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-recent-status.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.admin-recent-status.suspended {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+@media (max-width: 700px) {
+  .admin-recent-section {
+    padding: 18px;
+  }
+
+  .admin-recent-header h2 {
+    font-size: 18px;
+  }
+}

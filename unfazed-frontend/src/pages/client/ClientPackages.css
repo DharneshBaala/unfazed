@@ -1,0 +1,282 @@
+
+/* =====================================
+   UNFAZED - CLIENT PACKAGES
+===================================== */
+
+.client-packages-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 100px);
+  margin: 24px 0 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Header */
+
+.client-packages-header {
+  margin-bottom: 28px;
+}
+
+.client-packages-header h2 {
+  margin-bottom: 9px;
+  color: var(--navy);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.client-packages-header p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Package grid */
+
+.client-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+/* Package card */
+
+.client-package-card {
+  padding: 27px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.client-package-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.client-package-card h3 {
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.client-package-card > p {
+  min-height: 40px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Package price */
+
+.client-package-price {
+  margin: 22px 0;
+  color: var(--primary);
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Package details */
+
+.client-package-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Therapist information */
+
+.client-package-therapist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 19px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.client-package-therapist strong {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.client-package-therapist small {
+  color: var(--subtle);
+  font-size: 12px;
+}
+
+/* Package status */
+
+.client-package-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 9px 17px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+  vertical-align: middle;
+}
+
+/* Buy Package button */
+
+.client-package-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 20px;
+  padding: 10px 22px;
+  border: 1px solid var(--primary);
+  border-radius: 30px;
+  background: var(--primary);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  vertical-align: middle;
+}
+
+.client-package-card button:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+  transform: translateY(-1px);
+}
+
+.client-package-card button:active {
+  transform: translateY(0);
+}
+
+.client-package-card button:focus-visible {
+  outline: 3px solid var(--primary-soft);
+  outline-offset: 3px;
+}
+
+/* Status and button spacing */
+
+.client-package-status + button {
+  margin-left: 8px;
+}
+
+/* Empty state */
+
+.client-packages-empty {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 55px 25px;
+  text-align: center;
+  background: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.client-packages-empty h3 {
+  margin-bottom: 10px;
+  color: var(--navy);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.client-packages-empty p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Loading and error messages */
+
+.client-packages-message,
+.client-packages-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 30px;
+  border-radius: var(--radius);
+  text-align: center;
+  font-size: 15px;
+}
+
+.client-packages-message {
+  background: var(--white);
+  color: var(--muted);
+}
+
+.client-packages-error {
+  flex: 1;
+  min-height: 400px;
+  margin: 25px 0 0;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Responsive design */
+
+@media (max-width: 700px) {
+  .client-packages-page {
+    margin-top: 20px;
+  }
+
+  .client-packages-header h2 {
+    font-size: 24px;
+  }
+
+  .client-packages-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .client-package-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .client-package-status {
+    padding: 8px 14px;
+  }
+
+  .client-package-card button {
+    padding: 9px 17px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .client-packages-header h2 {
+    font-size: 22px;
+  }
+
+  .client-package-card {
+    padding: 18px;
+  }
+
+  .client-package-price {
+    font-size: 25px;
+  }
+}

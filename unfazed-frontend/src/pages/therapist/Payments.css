@@ -1,0 +1,282 @@
+
+/* ========================================
+   THERAPIST PAYMENTS
+======================================== */
+
+.therapist-payments {
+  padding: 32px;
+  min-height: 100vh;
+  background: #f8f7fc;
+  color: #292542;
+}
+
+/* Header */
+
+.payments-header {
+  margin-bottom: 30px;
+}
+
+.payments-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #292542;
+  margin: 0 0 8px;
+}
+
+.payments-header p {
+  color: #77738b;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Earnings Summary Cards */
+
+.therapist-payments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 20px;
+}
+
+.payments-header {
+  grid-column: 1 / -1;
+}
+
+.earnings-card {
+  background: #ffffff;
+  color: #292542;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #ece8f5;
+  box-shadow: 0 4px 16px rgba(65, 35, 110, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.earnings-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(65, 35, 110, 0.09);
+}
+
+.earnings-card h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  color: #77738b;
+}
+
+.earnings-card p {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  color: #8038ed;
+  overflow-wrap: anywhere;
+}
+
+/* Error Message */
+
+.payments-error {
+  grid-column: 1 / -1;
+  color: #b42318;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin: 0;
+  font-size: 13px;
+}
+
+/* Loading */
+
+.therapist-payments > p:not(.payments-error) {
+  grid-column: 1 / -1;
+  color: #77738b;
+  font-size: 14px;
+  padding: 15px 0;
+}
+
+/* Empty State */
+
+.payments-empty {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px solid #ece8f5;
+  border-radius: 15px;
+  padding: 55px 25px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(65, 35, 110, 0.04);
+}
+
+.payments-empty h3 {
+  font-size: 19px;
+  color: #342750;
+  margin: 0 0 10px;
+}
+
+.payments-empty p {
+  color: #77738b;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Payment List */
+
+.payments-list {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 16px;
+}
+
+.payment-card {
+  background: #ffffff;
+  border: 1px solid #ece8f5;
+  border-radius: 14px;
+  padding: 23px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 3px 12px rgba(65, 35, 110, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.payment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(65, 35, 110, 0.07);
+}
+
+.payment-card h3 {
+  color: #342750;
+  margin: 0 0 9px;
+  font-size: 16px;
+}
+
+.payment-card p {
+  color: #77738b;
+  margin: 0 0 7px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.payment-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.payment-details strong {
+  color: #8038ed;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Payment Status */
+
+.payment-status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.payment-status.successful {
+  background: #e9f8ef;
+  color: #18794e;
+}
+
+.payment-status.pending {
+  background: #fff5df;
+  color: #946200;
+}
+
+.payment-status.failed {
+  background: #fef0ef;
+  color: #c0392b;
+}
+
+.payment-status.refunded {
+  background: #f1eaff;
+  color: #7134c5;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .therapist-payments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .earnings-card:first-of-type {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .therapist-payments {
+    padding: 22px;
+    gap: 16px;
+  }
+
+  .payments-header h1 {
+    font-size: 25px;
+  }
+
+  .earnings-card {
+    padding: 21px;
+  }
+
+  .earnings-card p {
+    font-size: 25px;
+  }
+
+  .payment-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .payment-details {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .therapist-payments {
+    padding: 15px;
+    grid-template-columns: 1fr;
+  }
+
+  .earnings-card:first-of-type {
+    grid-column: auto;
+  }
+
+  .payments-header h1 {
+    font-size: 24px;
+  }
+
+  .earnings-card {
+    padding: 20px;
+  }
+
+  .earnings-card p {
+    font-size: 27px;
+  }
+
+  .payment-card {
+    padding: 17px;
+  }
+
+  .payment-details strong {
+    font-size: 18px;
+  }
+
+  .payments-empty {
+    padding: 40px 18px;
+  }
+}

@@ -1,0 +1,633 @@
+
+/* ==========================================
+   UNFAZED - OUR CARE PAGE
+   Brand: Blue / Light Blue / White
+========================================== */
+
+:root {
+  --care-blue: #2563EB;
+  --care-blue-dark: #1D4ED8;
+  --care-navy: #172554;
+  --care-text: #475569;
+  --care-light: #EFF6FF;
+  --care-border: #DBEAFE;
+  --care-white: #FFFFFF;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.page-head {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 20px 90px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 20%, #DBEAFE 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #E0F2FE 0%, transparent 35%),
+    #F8FBFF;
+}
+
+.page-head .container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.page-head h1 {
+  max-width: 850px;
+  margin: 0 auto 24px;
+  color: var(--care-navy);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: -1.8px;
+}
+
+.page-head .lead {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--care-text);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   GENERAL SECTIONS
+========================================== */
+
+.section {
+  padding: 90px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section h2 {
+  margin: 0 0 35px;
+  color: var(--care-navy);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.lead {
+  color: var(--care-text);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   CARE AREAS
+========================================== */
+
+.care-areas {
+  background: var(--care-white);
+}
+
+.care-areas .container > h2 {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Common card style */
+
+.card {
+  background: var(--care-white);
+  border: 1px solid var(--care-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(30, 64, 175, 0.045);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #93C5FD;
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.10);
+}
+
+.care-item {
+  position: relative;
+  overflow: hidden;
+  padding: 29px 24px;
+  min-height: 190px;
+}
+
+.care-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #2563EB, #60A5FA);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.care-item:hover::before {
+  opacity: 1;
+}
+
+.care-item h3 {
+  margin: 0 0 13px;
+  color: var(--care-navy);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.care-item p {
+  margin: 0;
+  color: var(--care-text);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   SECTION WITH TINTED BACKGROUND
+========================================== */
+
+.section-tint {
+  background: var(--care-light);
+}
+
+.care-split {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: start;
+  gap: 65px;
+}
+
+.care-split > div:first-child h2 {
+  margin-bottom: 18px;
+}
+
+.care-split > div:first-child > .lead {
+  margin-bottom: 35px;
+}
+
+/* ==========================================
+   SESSION FORMATS
+========================================== */
+
+.formats {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.formats li {
+  position: relative;
+  padding: 0 0 24px 23px;
+  border-bottom: 1px solid #D5E5FA;
+}
+
+.formats li:last-child {
+  border-bottom: none;
+}
+
+.formats li::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--care-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #DBEAFE;
+}
+
+.formats h3 {
+  margin: 0 0 8px;
+  color: var(--care-navy);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.formats p {
+  margin: 0;
+  color: var(--care-text);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   THERAPY APPROACHES CARD
+========================================== */
+
+.approaches {
+  padding: 38px;
+  border-radius: 24px;
+  background: #FFFFFF;
+}
+
+.approaches h3 {
+  margin: 0 0 25px;
+  color: var(--care-navy);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.approaches ul {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.approaches li {
+  position: relative;
+  padding-left: 29px;
+  color: var(--care-text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.approaches li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--care-blue);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.approaches .note {
+  margin: 28px 0 0;
+  padding: 17px;
+  border-radius: 12px;
+  background: var(--care-light);
+  color: #1E40AF;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   CENTERED LIGHT BLUE CTA SECTION
+========================================== */
+
+.cta-band {
+  padding: 30px 20px 75px;
+  background: #FFFFFF;
+}
+
+.cta-box {
+  width: 100%;
+  max-width: 1100px;
+  margin: 45px auto 0;
+  padding: 65px 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+
+  text-align: center;
+
+  background: #EAF4FF;
+  border: 1px solid #D6E9FF;
+  border-radius: 28px;
+
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.07);
+}
+
+.cta-box h2 {
+  max-width: 650px;
+  margin: 0 0 14px;
+  color: #172554;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cta-box p {
+  margin: 0;
+  color: #475569;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* CTA button */
+
+.cta-box .btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px 32px;
+  min-height: 54px;
+
+  background: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50px;
+
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.cta-box .btn-light:hover {
+  background: #1D4ED8;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+  .care-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .care-split {
+    gap: 35px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+  .page-head {
+    padding: 75px 22px 65px;
+  }
+
+  .page-head h1 {
+    font-size: 37px;
+    letter-spacing: -1px;
+  }
+
+  .page-head .lead {
+    font-size: 16px;
+  }
+
+  .section {
+    padding: 65px 20px;
+  }
+
+  .section h2 {
+    font-size: 31px;
+  }
+
+  .care-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .care-item {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .care-item h3 {
+    font-size: 18px;
+  }
+
+  .care-item p {
+    font-size: 15px;
+  }
+
+  .care-split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .formats {
+    gap: 22px;
+  }
+
+  .approaches {
+    padding: 27px 23px;
+  }
+
+  .approaches h3 {
+    font-size: 20px;
+  }
+
+  /* Mobile CTA */
+
+  .cta-band {
+    padding: 20px 18px 50px;
+  }
+
+  .cta-box {
+    margin-top: 35px;
+    padding: 45px 22px;
+    gap: 24px;
+    border-radius: 22px;
+  }
+
+  .cta-box h2 {
+    font-size: 27px;
+  }
+
+  .cta-box p {
+    font-size: 15px;
+  }
+
+  .cta-box .btn-light {
+    width: 100%;
+    min-height: 52px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+  .page-head h1 {
+    font-size: 32px;
+  }
+
+  .section h2 {
+    font-size: 28px;
+  }
+
+  .cta-box h2 {
+    font-size: 26px;
+  }
+}
+
+
+
+/* ==========================================
+   UNFAZED CTA - BLUE DESIGN
+========================================== */
+
+.cta-band {
+  background: #FFFFFF;
+  padding: 85px 20px 90px;
+}
+
+.cta-band .container.cta-box {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+
+  text-align: center;
+
+  /* Light blue with a visible blue shade */
+  background: linear-gradient(
+    135deg,
+    #BFDBFE 0%,
+    #DBEAFE 50%,
+    #EFF6FF 100%
+  ) !important;
+
+  border: 1px solid #93C5FD;
+  border-radius: 28px;
+
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.12);
+}
+
+.cta-band .cta-box h2 {
+  max-width: 650px;
+  margin: 0 0 12px;
+  color: #172554 !important;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.cta-band .cta-box p {
+  margin: 0;
+  color: #334155 !important;
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* CTA Button */
+
+.cta-band .cta-box .btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 54px;
+  padding: 15px 32px;
+
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+
+  border: none;
+  border-radius: 50px;
+
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.cta-band .cta-box .btn-light:hover {
+  background: #1D4ED8 !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+  .cta-band {
+    padding: 60px 18px 65px;
+  }
+
+  .cta-band .container.cta-box {
+    padding: 45px 22px;
+    gap: 22px;
+    border-radius: 22px;
+  }
+
+  .cta-band .cta-box h2 {
+    font-size: 27px;
+  }
+
+  .cta-band .cta-box p {
+    font-size: 15px;
+  }
+
+  .cta-band .cta-box .btn-light {
+    width: 100%;
+  }
+}
+
+
+/* FIX: SPACE BETWEEN PREVIOUS SECTION AND CTA */
+
+section.section.cta-band {
+  display: block !important;
+  padding: 100px 20px 90px !important;
+  margin-top: 0 !important;
+  background: #FFFFFF !important;
+}
+
+section.section.cta-band .container.cta-box {
+  margin: 0 auto !important;
+  max-width: 1100px;
+  padding: 70px 35px;
+
+  background: linear-gradient(
+    135deg,
+    #BFDBFE,
+    #DBEAFE,
+    #EFF6FF
+  ) !important;
+
+  border: 1px solid #93C5FD;
+  border-radius: 28px;
+}
+
+@media (max-width: 700px) {
+  section.section.cta-band {
+    padding: 65px 18px 60px !important;
+  }
+
+  section.section.cta-band .container.cta-box {
+    padding: 45px 22px;
+  }
+}

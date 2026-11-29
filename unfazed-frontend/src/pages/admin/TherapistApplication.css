@@ -1,0 +1,137 @@
+
+.admin-application-page {
+  width: 100%;
+}
+
+.admin-back-button {
+  margin-bottom: 25px;
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1e40af;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.admin-application-card,
+.admin-review-card {
+  padding: 25px;
+  margin-bottom: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(23, 37, 84, 0.04);
+}
+
+.admin-application-card h2,
+.admin-review-card h2 {
+  margin: 0 0 20px;
+  color: #172554;
+  font-size: 19px;
+}
+
+.admin-application-card h2:not(:first-child) {
+  margin-top: 30px;
+}
+
+.admin-application-card p {
+  margin: 13px 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.admin-application-card strong {
+  color: #172554;
+}
+
+.admin-review-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-review-checkbox input {
+  margin-top: 3px;
+}
+
+.admin-approve-button,
+.admin-reject-button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-approve-button {
+  background: #16a34a;
+}
+
+.admin-approve-button:hover {
+  background: #15803d;
+}
+
+.admin-rejection-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.admin-rejection-section label {
+  color: #172554;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-rejection-section textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font: inherit;
+  resize: vertical;
+}
+
+.admin-rejection-section textarea:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: #2563eb;
+}
+
+.admin-reject-button {
+  align-self: flex-start;
+  background: #dc2626;
+}
+
+.admin-reject-button:hover {
+  background: #b91c1c;
+}
+
+.admin-approve-button:disabled,
+.admin-reject-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .admin-application-card,
+  .admin-review-card {
+    padding: 18px;
+  }
+
+  .admin-page-header h1 {
+    font-size: 25px;
+  }
+}

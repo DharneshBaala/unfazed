@@ -1,0 +1,155 @@
+
+/* =====================================
+   UNFAZED - FOOTER
+===================================== */
+
+.footer {
+  background: var(--primary-light);
+  color: var(--navy);
+  padding: 80px 0 25px;
+  font-family: var(--font-body);
+}
+
+.footer-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px 60px;
+
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+  gap: 45px;
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-brand p {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.footer-grid h3 {
+  margin: 5px 0 24px;
+  color: var(--navy);
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.footer-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-grid li {
+  margin-bottom: 16px;
+}
+
+.footer-grid li a {
+  color: var(--muted);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.footer-grid li a:hover {
+  color: var(--primary);
+  padding-left: 5px;
+}
+
+.footer-grid li a:focus-visible {
+  color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.footer-grid > div:last-child p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.footer-grid > div:last-child strong {
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.footer-base {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 25px 20px 0;
+  border-top: 1px solid var(--primary-soft);
+  color: var(--subtle);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .footer-brand {
+    max-width: 320px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+  .footer {
+    padding-top: 55px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 22px;
+    padding: 0 20px 40px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-grid h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+
+  .footer-grid li {
+    margin-bottom: 13px;
+  }
+
+  .footer-brand p,
+  .footer-grid li a,
+  .footer-grid > div:last-child p {
+    font-size: 14px;
+  }
+
+  .footer-grid > div:last-child strong {
+    font-size: 16px;
+  }
+
+  .footer-base {
+    font-size: 12px;
+    padding: 20px 20px 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  
+  .footer-brand {
+    grid-column: auto;
+  }
+}

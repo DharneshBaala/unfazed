@@ -1,0 +1,71 @@
+
+/* Logo container */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--navy);
+  text-decoration: none;
+  flex-shrink: 0;
+
+  transition: opacity 0.25s ease;
+}
+
+.logo:hover {
+  opacity: 0.85;
+}
+
+/* Logo icon */
+.logo svg {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+/* Logo text */
+.logo span {
+  font-family: var(--font-head);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: inherit;
+  line-height: 1;
+}
+
+/* Light logo variant */
+.logo-light {
+  color: var(--white);
+}
+
+/* Footer logo text should be black */
+.footer-brand .logo-light {
+  color: #000000;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .logo {
+    gap: 9px;
+  }
+
+  .logo svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo span {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo span {
+    font-size: 18px;
+  }
+}

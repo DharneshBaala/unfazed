@@ -1,0 +1,217 @@
+
+.admin-clients-page {
+  width: 100%;
+  padding: 35px;
+}
+
+.admin-clients-table-wrapper {
+  width: 100%;
+  margin-top: 25px;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.admin-clients-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+}
+
+.admin-clients-table th,
+.admin-clients-table td {
+  padding: 17px 20px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.admin-clients-table th {
+  background: #f8faff;
+  color: #172554;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-clients-table td {
+  color: #475569;
+  font-size: 14px;
+}
+
+.admin-clients-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.admin-clients-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-client-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-client-status.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-client-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-client-status.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 700px) {
+  .admin-clients-page {
+    padding: 20px;
+  }
+}
+
+
+.admin-client-filters {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-client-filters input {
+  flex: 1;
+  min-width: 250px;
+  padding: 13px 16px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+}
+
+.admin-client-filters select {
+  min-width: 170px;
+  padding: 13px 16px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-client-filters input:focus,
+.admin-client-filters select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+@media (max-width: 600px) {
+  .admin-client-filters {
+    flex-direction: column;
+  }
+
+  .admin-client-filters input,
+  .admin-client-filters select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* CLIENT ACTION BUTTONS */
+
+.admin-client-action-button {
+  min-width: 95px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* APPROVE */
+
+.approve-button {
+  background: #8038ed;
+  color: #ffffff;
+}
+
+.approve-button:hover {
+  background: #6925d1;
+  box-shadow: 0 4px 10px rgba(128, 56, 237, 0.2);
+}
+
+/* DEACTIVATE */
+
+.deactivate-button {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.deactivate-button:hover {
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.15);
+}
+
+/* ACTIVATE */
+
+.activate-button {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.activate-button:hover {
+  background: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.15);
+}
+
+/* DISABLED STATE */
+
+.admin-client-action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.admin-therapist-assignment {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 190px;
+}
+
+.assigned-therapist-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-therapist-assignment select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+}
+
+.admin-client-success {
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #10b981;
+  border-radius: 7px;
+  font-size: 14px;
+}

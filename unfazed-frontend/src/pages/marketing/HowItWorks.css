@@ -1,0 +1,413 @@
+
+/* ==========================================
+   UNFAZED - HOW IT WORKS
+   Blue / Light Blue / White
+========================================== */
+
+/* PAGE HEADER */
+
+.page-head {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 20px 90px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 15% 20%, #DBEAFE 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #E0F2FE 0%, transparent 35%),
+    #F8FBFF;
+}
+
+.page-head .container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.page-head h1 {
+  max-width: 850px;
+  margin: 0 auto 24px;
+  color: #172554;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.17;
+  letter-spacing: -1.8px;
+}
+
+.page-head .lead {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #475569;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   HOW IT WORKS LAYOUT
+========================================== */
+
+.hiw-grid {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  align-items: start;
+  gap: 75px;
+}
+
+/* ==========================================
+   TIMELINE
+========================================== */
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: 65px;
+  left: 25px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    #2563EB,
+    #93C5FD,
+    #DBEAFE
+  );
+}
+
+.timeline li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  padding: 0 0 55px;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+/* Numbered circles */
+
+.timeline .dot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 52px;
+  height: 52px;
+
+  background: #2563EB;
+  color: #FFFFFF;
+
+  border: 5px solid #DBEAFE;
+  border-radius: 50%;
+
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.15);
+  transition: all 0.3s ease;
+}
+
+.timeline li:hover .dot {
+  background: #1D4ED8;
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+}
+
+/* Timeline content */
+
+.timeline li > div {
+  padding-top: 5px;
+}
+
+.timeline h3 {
+  margin: 0 0 13px;
+  color: #172554;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.timeline p {
+  max-width: 580px;
+  margin: 0;
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* ==========================================
+   PRIVACY CARD
+========================================== */
+
+.hiw-note {
+  position: sticky;
+  top: 110px;
+  padding: 38px;
+  background: linear-gradient(
+    145deg,
+    #EFF6FF,
+    #DBEAFE
+  );
+  border: 1px solid #BFDBFE;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(37, 99, 235, 0.07);
+  transition: all 0.3s ease;
+}
+
+.hiw-note:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(37, 99, 235, 0.12);
+}
+
+.hiw-note h3 {
+  margin: 0 0 18px;
+  color: #172554;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.hiw-note p {
+  margin: 0 0 25px;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hiw-note .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #2563EB;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hiw-note .text-link:hover {
+  color: #1D4ED8;
+  gap: 12px;
+}
+
+/* ==========================================
+   CTA SECTION
+========================================== */
+
+.hiw-cta {
+  background: #FFFFFF;
+  padding: 100px 20px 90px;
+}
+
+.hiw-cta .cta-box {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 35px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    #BFDBFE,
+    #DBEAFE,
+    #EFF6FF
+  );
+
+  border: 1px solid #93C5FD;
+  border-radius: 28px;
+
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.12);
+}
+
+.hiw-cta .cta-box h2 {
+  max-width: 650px;
+  margin: 0 0 12px;
+  color: #172554;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.hiw-cta .cta-box p {
+  margin: 0;
+  color: #334155;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.hiw-cta .btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 15px 32px;
+
+  background: #2563EB;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 50px;
+
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.hiw-cta .btn-light:hover {
+  background: #1D4ED8;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 950px) {
+  .hiw-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .hiw-note {
+    position: static;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .page-head {
+    padding: 75px 22px 65px;
+  }
+
+  .page-head h1 {
+    font-size: 37px;
+    letter-spacing: -1px;
+  }
+
+  .page-head .lead {
+    font-size: 16px;
+  }
+
+  .hiw-grid {
+    gap: 40px;
+  }
+
+  .timeline li {
+    gap: 17px;
+    padding-bottom: 40px;
+  }
+
+  .timeline::before {
+    left: 21px;
+  }
+
+  .timeline .dot {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .timeline h3 {
+    font-size: 19px;
+  }
+
+  .timeline p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hiw-note {
+    padding: 28px 24px;
+  }
+
+  .hiw-note h3 {
+    font-size: 21px;
+  }
+
+  .hiw-cta {
+    padding: 65px 18px 60px;
+  }
+
+  .hiw-cta .cta-box {
+    padding: 45px 22px;
+    gap: 22px;
+    border-radius: 22px;
+  }
+
+  .hiw-cta .cta-box h2 {
+    font-size: 27px;
+  }
+
+  .hiw-cta .cta-box p {
+    font-size: 15px;
+  }
+
+  .hiw-cta .btn-light {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-head h1 {
+    font-size: 32px;
+  }
+
+  .timeline h3 {
+    font-size: 17px;
+  }
+}
+
+
+/* HOW IT WORKS - FIX CTA TOP SPACING */
+
+section.cta-band.hiw-cta {
+  display: block !important;
+  width: 100%;
+  padding: 110px 20px 90px !important;
+  margin: 0 !important;
+  background: #FFFFFF !important;
+}
+
+section.cta-band.hiw-cta .cta-box {
+  margin: 0 auto !important;
+  max-width: 1100px;
+}
+
+/* Mobile spacing */
+@media (max-width: 700px) {
+  section.cta-band.hiw-cta {
+    padding: 70px 18px 60px !important;
+  }
+}

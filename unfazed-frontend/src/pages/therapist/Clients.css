@@ -1,0 +1,231 @@
+
+.therapist-clients {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f7f4fc;
+  color: #292542;
+}
+
+/* HEADER */
+
+.clients-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.clients-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #292542;
+}
+
+.clients-header p {
+  margin: 0;
+  color: #77738b;
+  font-size: 15px;
+}
+
+.clients-count {
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: #eee7fc;
+  color: #8038ed;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* CLIENT GRID */
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* CLIENT CARD */
+
+.client-card {
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #ece7f5;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(65, 40, 100, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.client-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(65, 40, 100, 0.09);
+}
+
+.client-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* AVATAR */
+
+.client-avatar {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #eee7fc;
+  color: #8038ed;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ACCOUNT STATUS */
+
+.client-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #f1f0f5;
+  color: #77738b;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.client-status.active {
+  background: #e6f7ed;
+  color: #218653;
+}
+
+.client-status.pending {
+  background: #fff4df;
+  color: #b7791f;
+}
+
+.client-status.inactive {
+  background: #fdeaea;
+  color: #c0392b;
+}
+
+/* CLIENT INFORMATION */
+
+.client-card h2 {
+  margin: 0 0 7px;
+  color: #292542;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.client-card > p {
+  margin: 0 0 22px;
+  color: #77738b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* DETAILS */
+
+.client-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 13px 0;
+  border-top: 1px solid #f0edf5;
+}
+
+.client-details span {
+  color: #888398;
+  font-size: 13px;
+}
+
+.client-details strong {
+  color: #39334f;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* EMPTY STATE */
+
+.clients-empty {
+  padding: 60px 25px;
+  border: 1px solid #ece7f5;
+  border-radius: 18px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(65, 40, 100, 0.04);
+}
+
+.clients-empty h2 {
+  margin: 0 0 10px;
+  color: #292542;
+  font-size: 21px;
+}
+
+.clients-empty p {
+  margin: 0;
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ERROR */
+
+.clients-error {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border: 1px solid #f5caca;
+  border-radius: 10px;
+  background: #fff0f0;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .clients-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .therapist-clients {
+    padding: 20px;
+  }
+
+  .clients-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .clients-header h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .therapist-clients {
+    padding: 16px;
+  }
+
+  .client-card {
+    padding: 20px;
+  }
+
+  .client-details {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .client-details strong {
+    text-align: left;
+  }
+}

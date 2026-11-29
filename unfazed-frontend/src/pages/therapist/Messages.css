@@ -1,0 +1,313 @@
+
+.therapist-messages-welcome {
+  margin-bottom: 28px;
+}
+
+.therapist-messages-welcome > p:first-child {
+  color: #8038ed;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.therapist-messages-welcome h1 {
+  font-size: 30px;
+  color: #292542;
+  margin-bottom: 8px;
+}
+
+.therapist-messages-welcome > p:last-child {
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.therapist-chat {
+  background: #ffffff;
+  border: 1px solid #ece8f5;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(65, 35, 110, 0.05);
+}
+
+.therapist-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 24px;
+  border-bottom: 1px solid #eeeaf5;
+  gap: 15px;
+}
+
+.therapist-chat-header h3 {
+  color: #292542;
+  margin-bottom: 5px;
+  font-size: 18px;
+}
+
+.therapist-chat-header span {
+  color: #77738b;
+  font-size: 13px;
+}
+
+.therapist-chat-header button,
+.therapist-chat-form button {
+  border: none;
+  background: #8038ed;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.therapist-chat-header button:hover,
+.therapist-chat-form button:hover {
+  background: #6d2bd1;
+  transform: translateY(-1px);
+}
+
+.therapist-chat-header button:disabled,
+.therapist-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.therapist-chat-selector {
+  padding: 20px 24px;
+  border-bottom: 1px solid #eeeaf5;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: #ffffff;
+}
+
+.therapist-chat-selector label {
+  color: #514b68;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.therapist-chat-selector select {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px 14px;
+  border: 1px solid #e2dced;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #292542;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.therapist-chat-selector select:focus,
+.therapist-chat-form input:focus {
+  border-color: #8038ed;
+  box-shadow: 0 0 0 3px rgba(128, 56, 237, 0.1);
+}
+
+.therapist-chat-body {
+  height: 420px;
+  overflow-y: auto;
+  padding: 24px;
+  background: #faf9fd;
+}
+
+.therapist-chat-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.therapist-chat-body::-webkit-scrollbar-thumb {
+  background: #d8c9f2;
+  border-radius: 10px;
+}
+
+.therapist-chat-info,
+.therapist-chat-error {
+  text-align: center;
+  padding: 18px;
+  font-size: 14px;
+}
+
+.therapist-chat-info {
+  color: #77738b;
+}
+
+.therapist-chat-error {
+  color: #dc2626;
+}
+
+.therapist-chat-empty {
+  text-align: center;
+  padding: 90px 15px;
+}
+
+.therapist-chat-empty h3 {
+  color: #292542;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.therapist-chat-empty p {
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.therapist-message-row {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.therapist-message-row.sent {
+  justify-content: flex-end;
+}
+
+.therapist-message-row.received {
+  justify-content: flex-start;
+}
+
+.therapist-message-bubble {
+  max-width: 75%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 6px rgba(40, 25, 70, 0.04);
+}
+
+.therapist-message-row.sent .therapist-message-bubble {
+  background: #8038ed;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.therapist-message-row.received .therapist-message-bubble {
+  background: #ffffff;
+  color: #39334f;
+  border: 1px solid #ece8f5;
+  border-bottom-left-radius: 4px;
+}
+
+.therapist-message-bubble p {
+  margin-bottom: 7px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.therapist-message-bubble span {
+  display: block;
+  font-size: 10px;
+  opacity: 0.75;
+  text-align: right;
+}
+
+.therapist-chat-form {
+  display: flex;
+  gap: 12px;
+  padding: 18px 24px;
+  border-top: 1px solid #eeeaf5;
+  background: #ffffff;
+}
+
+.therapist-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #e2dced;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  color: #292542;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.therapist-chat-form input::placeholder {
+  color: #aaa5b8;
+}
+
+.messages-upgrade-prompt {
+  padding: 45px 25px;
+  text-align: center;
+  background: #f7f2ff;
+  border: 1px solid #e9dcff;
+  border-radius: 14px;
+  margin: 25px;
+}
+
+.messages-upgrade-prompt h2 {
+  color: #39245f;
+  margin-bottom: 15px;
+}
+
+.messages-upgrade-prompt p {
+  color: #77708b;
+  margin-bottom: 12px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.messages-upgrade-prompt button {
+  margin-top: 15px;
+  padding: 12px 24px;
+  background: #8038ed;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.messages-upgrade-prompt button:hover {
+  background: #6d2bd1;
+}
+
+@media (max-width: 768px) {
+  .therapist-messages-welcome h1 {
+    font-size: 26px;
+  }
+
+  .therapist-chat-header,
+  .therapist-chat-selector,
+  .therapist-chat-form {
+    padding: 16px;
+  }
+
+  .therapist-chat-body {
+    height: 380px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .therapist-chat-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .therapist-chat-header button {
+    width: 100%;
+  }
+
+  .therapist-chat-form {
+    gap: 8px;
+  }
+
+  .therapist-chat-form button {
+    padding: 11px 14px;
+  }
+
+  .therapist-message-bubble {
+    max-width: 90%;
+  }
+
+  .messages-upgrade-prompt {
+    margin: 15px;
+    padding: 32px 18px;
+  }
+}

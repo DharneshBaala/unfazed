@@ -1,0 +1,183 @@
+
+/* =====================================
+   UNFAZED - CLIENT LOGIN PAGE
+===================================== */
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary-light),
+    var(--background),
+    var(--primary-soft)
+  );
+
+  font-family: var(--font-body);
+}
+
+/* Login Card */
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+
+  box-shadow: var(--shadow-lg);
+}
+
+.login-card h1 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-family: var(--font-head);
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.login-card > p {
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Login Form */
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-card label {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+
+  background: var(--white);
+  color: var(--text);
+
+  font-family: var(--font-body);
+  font-size: 14px;
+
+  outline: none;
+  box-sizing: border-box;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.login-card input::placeholder {
+  color: var(--subtle);
+}
+
+.login-card input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Submit Button */
+
+.login-card form > button {
+  margin-top: 12px;
+  padding: 14px;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: var(--primary);
+  color: var(--white);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.25s ease,
+              transform 0.2s ease;
+}
+
+.login-card form > button:hover {
+  background: var(--primary-hover);
+}
+
+.login-card form > button:active {
+  transform: scale(0.98);
+}
+
+.login-card form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error Message */
+
+.login-error {
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Register Link */
+
+.login-register-link {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.login-register-link a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.login-register-link a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* Accessibility */
+
+.login-card button:focus-visible,
+.login-register-link a:focus-visible {
+  outline: 3px solid var(--primary-soft);
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 18px;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+    border-radius: var(--radius);
+  }
+
+  .login-card h1 {
+    font-size: 26px;
+  }
+}

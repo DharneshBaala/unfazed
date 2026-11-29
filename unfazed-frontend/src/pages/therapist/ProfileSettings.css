@@ -1,0 +1,242 @@
+
+/* MAIN PROFILE PAGE */
+.therapist-profile {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f8f7fc;
+  color: #292542;
+}
+
+/* HEADER */
+.profile-header {
+  margin-bottom: 30px;
+}
+
+.profile-header h1 {
+  margin: 0 0 8px;
+  color: #292542;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.profile-header p {
+  margin: 0;
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* PROFILE FORM */
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 850px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #ebe7f3;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(49, 31, 82, 0.04);
+}
+
+.profile-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.profile-form-group label {
+  color: #403755;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-form-group input,
+.profile-form-group textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #e2ddec;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #292542;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-form-group input::placeholder,
+.profile-form-group textarea::placeholder {
+  color: #aaa4b7;
+}
+
+.profile-form-group input:focus,
+.profile-form-group textarea:focus {
+  border-color: #8038ed;
+  box-shadow: 0 0 0 3px rgba(128, 56, 237, 0.1);
+}
+
+.profile-form-group input:disabled {
+  background: #f3f1f7;
+  color: #888397;
+  cursor: not-allowed;
+}
+
+.profile-form-group textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* FULL-WIDTH ELEMENTS */
+.profile-form-group:has(textarea),
+.profile-form > button,
+.profile-success,
+.profile-error {
+  grid-column: 1 / -1;
+}
+
+/* SAVE BUTTON */
+.profile-form > button {
+  width: fit-content;
+  padding: 13px 26px;
+  border: none;
+  border-radius: 8px;
+  background: #8038ed;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.profile-form > button:hover:not(:disabled) {
+  background: #6e2bd4;
+  transform: translateY(-1px);
+}
+
+.profile-form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* SUCCESS AND ERROR */
+.profile-success,
+.profile-error {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.profile-success {
+  background: #edf9f1;
+  border: 1px solid #d2ecd9;
+  color: #267345;
+}
+
+.profile-error {
+  background: #fff0f0;
+  border: 1px solid #f3d3d3;
+  color: #a12b2b;
+}
+
+/* SUBSCRIPTION UPGRADE PROMPT */
+.profile-upgrade-prompt {
+  max-width: 650px;
+  padding: 45px 30px;
+  margin: 35px auto;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #ebe7f3;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgba(49, 31, 82, 0.05);
+}
+
+.profile-upgrade-prompt h2 {
+  margin: 0 0 15px;
+  color: #54249a;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.profile-upgrade-prompt p {
+  margin: 0 0 12px;
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.profile-upgrade-prompt button {
+  padding: 12px 22px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #8038ed;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.profile-upgrade-prompt button:hover {
+  background: #6e2bd4;
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 768px) {
+  .therapist-profile {
+    padding: 20px;
+  }
+
+  .profile-header h1 {
+    font-size: 24px;
+  }
+
+  .profile-form {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .profile-form-group:has(textarea),
+  .profile-form > button,
+  .profile-success,
+  .profile-error {
+    grid-column: auto;
+  }
+
+  .profile-upgrade-prompt {
+    padding: 32px 22px;
+    margin: 20px auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .therapist-profile {
+    padding: 16px;
+  }
+
+  .profile-form {
+    padding: 18px;
+  }
+
+  .profile-form > button {
+    width: 100%;
+  }
+
+  .profile-upgrade-prompt h2 {
+    font-size: 20px;
+  }
+
+  .profile-upgrade-prompt button {
+    width: 100%;
+  }
+}

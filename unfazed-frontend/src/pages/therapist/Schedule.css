@@ -1,0 +1,401 @@
+
+/* MAIN CONTAINER */
+
+.therapist-schedule {
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px;
+  background: #f7f4fc;
+  color: #292542;
+}
+
+/* HEADER */
+
+.schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.schedule-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #292542;
+}
+
+.schedule-header p {
+  color: #77738b;
+  font-size: 15px;
+  margin: 0;
+}
+
+.schedule-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.schedule-count {
+  background: #eee7fc;
+  color: #8038ed;
+  padding: 10px 17px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* REFRESH BUTTON */
+
+.schedule-refresh-button {
+  background: #8038ed;
+  color: #ffffff;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.schedule-refresh-button:hover {
+  background: #6926d0;
+}
+
+.schedule-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ERROR */
+
+.schedule-error {
+  color: #c0392b;
+  background: #fff0f0;
+  border: 1px solid #f5caca;
+  padding: 13px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* EMPTY STATE */
+
+.schedule-empty {
+  text-align: center;
+  background: #ffffff;
+  padding: 60px 25px;
+  border-radius: 18px;
+  border: 1px solid #ece7f5;
+  box-shadow: 0 4px 15px rgba(65, 40, 100, 0.04);
+}
+
+.schedule-empty h2 {
+  color: #292542;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.schedule-empty p {
+  color: #77738b;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* SCHEDULE GRID */
+
+.schedule-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* APPOINTMENT CARD */
+
+.schedule-card {
+  background: #ffffff;
+  border: 1px solid #ece7f5;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(65, 40, 100, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.schedule-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(65, 40, 100, 0.08);
+}
+
+.schedule-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.schedule-card-header h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #292542;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* STATUS BADGES */
+
+.schedule-status {
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.schedule-status.pending {
+  background: #fff4df;
+  color: #b7791f;
+}
+
+.schedule-status.confirmed {
+  background: #e6f7ed;
+  color: #218653;
+}
+
+.schedule-status.completed {
+  background: #e8efff;
+  color: #3559a5;
+}
+
+.schedule-status.cancelled {
+  background: #fdeaea;
+  color: #c0392b;
+}
+
+.schedule-status.rescheduled {
+  background: #eee7fc;
+  color: #8038ed;
+}
+
+/* APPOINTMENT DETAILS */
+
+.schedule-details {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px;
+  background: #faf9fd;
+  border: 1px solid #f0edf5;
+  border-radius: 12px;
+}
+
+.schedule-details p {
+  margin: 0;
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.schedule-details strong {
+  color: #39334f;
+  font-weight: 600;
+}
+
+/* ACTION BUTTONS */
+
+.schedule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.schedule-actions button,
+.schedule-reschedule-actions button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.schedule-actions button:hover:not(:disabled),
+.schedule-reschedule-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* CONFIRM / COMPLETE */
+
+.schedule-confirm-button {
+  background: #8038ed;
+  color: #ffffff;
+}
+
+.schedule-confirm-button:hover {
+  background: #6926d0;
+}
+
+/* RESCHEDULE */
+
+.schedule-reschedule-button {
+  background: #eee7fc;
+  color: #8038ed;
+}
+
+.schedule-reschedule-button:hover {
+  background: #e2d5fa;
+}
+
+/* CANCEL */
+
+.schedule-cancel-button {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.schedule-cancel-button:hover {
+  background: #fde1e1;
+}
+
+.schedule-actions button:disabled,
+.schedule-reschedule-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* RESCHEDULE FORM */
+
+.schedule-reschedule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 22px;
+  padding: 20px;
+  background: #f8f5ff;
+  border: 1px solid #e9ddfc;
+  border-radius: 14px;
+}
+
+.schedule-reschedule-form h3 {
+  margin: 0 0 8px;
+  color: #8038ed;
+  font-size: 17px;
+}
+
+.schedule-reschedule-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #39334f;
+}
+
+.schedule-reschedule-form input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #ded7eb;
+  border-radius: 9px;
+  font-size: 14px;
+  color: #292542;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.schedule-reschedule-form input:focus {
+  outline: none;
+  border-color: #8038ed;
+  box-shadow: 0 0 0 3px rgba(128, 56, 237, 0.12);
+}
+
+/* RESCHEDULE ACTIONS */
+
+.schedule-reschedule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.schedule-close-button {
+  background: #eeeaf3;
+  color: #55516a;
+}
+
+.schedule-close-button:hover {
+  background: #e2dce9;
+}
+
+/* FINAL STATUS */
+
+.schedule-final-label {
+  margin-top: 18px;
+  padding: 11px 13px;
+  background: #f5f3f8;
+  border-radius: 9px;
+  color: #77738b;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* LOADING */
+
+.schedule-loading {
+  margin-top: 13px;
+  color: #8038ed;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .schedule-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .therapist-schedule {
+    padding: 22px;
+  }
+
+  .schedule-header h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .therapist-schedule {
+    padding: 16px;
+  }
+
+  .schedule-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .schedule-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .schedule-card {
+    padding: 18px;
+  }
+
+  .schedule-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .schedule-actions button {
+    flex: 1 1 auto;
+  }
+}
