@@ -1,5 +1,4 @@
-﻿
-import "dotenv/config";
+﻿import "dotenv/config";
 import http from "http";
 import cron from "node-cron";
 
@@ -14,8 +13,6 @@ const PORT = process.env.PORT || 5000;
 const httpServer = http.createServer(app);
 
 initializeSocket(httpServer);
-
-
 
 const startServer = async () => {
   try {

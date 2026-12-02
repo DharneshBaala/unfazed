@@ -73,7 +73,7 @@ export default function Payment() {
       link.remove();
 
       window.URL.revokeObjectURL(url);
-    } catch (err) {
+    } catch {
       setError("Unable to download invoice. Please try again.");
     } finally {
       setDownloadingId("");

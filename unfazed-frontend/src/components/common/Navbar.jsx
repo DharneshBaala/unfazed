@@ -1,42 +1,50 @@
 
-import { useEffect, useState } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
-import Logo from './Logo';
-import './Navbar.css';
+import { useEffect, useState } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
+import Logo from "./Logo";
+import "./Navbar.css";
 
 const LINKS = [
-  ['Our Care', '/our-care'],
-  ['How It Works', '/how-it-works'],
-  ['Therapists', '/therapists'],
-  ['Pricing', '/pricing'],
-  ['Resources', '/resources'],
-  ['FAQ', '/faq'],
+  ["Our Care", "/our-care"],
+  ["How It Works", "/how-it-works"],
+  ["Therapists", "/therapists"],
+  ["Pricing", "/pricing"],
+  ["Resources", "/resources"],
+  ["FAQ", "/faq"],
 ];
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [openLocationKey, setOpenLocationKey] = useState(null);
   const [scrolled, setScrolled] = useState(false);
-  const { pathname } = useLocation();
 
-  // Close menu whenever the route changes
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const location = useLocation();
+
+  // Menu is open only for the location where it was opened
+  const isOpen = openLocationKey === location.key;
 
   // Handle navbar scroll style
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
 
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
 
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
+
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const closeMenu = () => setOpen(false);
+  const closeMenu = () => {
+    setOpenLocationKey(null);
+  };
+
+  const toggleMenu = () => {
+    setOpenLocationKey(isOpen ? null : location.key);
+  };
 
   return (
-    <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
+    <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="container nav-inner">
         <div onClick={closeMenu}>
           <Logo />
@@ -44,11 +52,11 @@ export default function Navbar() {
 
         <button
           type="button"
-          className={`nav-toggle ${open ? 'menu-active' : ''}`}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
+          className={`nav-toggle ${isOpen ? "menu-active" : ""}`}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
           aria-controls="nav-panel"
-          onClick={() => setOpen((prev) => !prev)}
+          onClick={toggleMenu}
         >
           <span />
           <span />
@@ -57,7 +65,7 @@ export default function Navbar() {
 
         <div
           id="nav-panel"
-          className={`nav-panel ${open ? 'is-open' : ''}`}
+          className={`nav-panel ${isOpen ? "is-open" : ""}`}
         >
           <nav aria-label="Main">
             <ul className="nav-links">
@@ -67,7 +75,7 @@ export default function Navbar() {
                     to={to}
                     onClick={closeMenu}
                     className={({ isActive }) =>
-                      isActive ? 'active' : ''
+                      isActive ? "active" : ""
                     }
                   >
                     {label}

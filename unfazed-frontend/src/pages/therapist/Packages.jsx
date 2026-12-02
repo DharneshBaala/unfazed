@@ -38,9 +38,36 @@ export default function TherapistPackages() {
     }
   };
 
-  useEffect(() => {
-    fetchPackages();
-  }, []);
+ useEffect(() => {
+  let cancelled = false;
+
+  const loadPackages = async () => {
+    try {
+      const response = await axiosInstance.get("/packages/my-packages");
+
+      if (!cancelled) {
+        setPackages(response.data.packages || []);
+        setError("");
+      }
+    } catch (err) {
+      if (!cancelled) {
+        setError(
+          err.response?.data?.message || "Unable to load packages."
+        );
+      }
+    } finally {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    }
+  };
+
+  loadPackages();
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

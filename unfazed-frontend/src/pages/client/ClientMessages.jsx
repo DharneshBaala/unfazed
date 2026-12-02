@@ -1,7 +1,7 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import axiosInstance from "../../api/axiosInstance";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import { createSocketConnection } from "../../socket";
 import "./ClientMessages.css";
 
@@ -18,17 +18,16 @@ export default function ClientMessages({ onUnreadCountChange }) {
   const [error, setError] = useState("");
   const [upgradeRequired, setUpgradeRequired] = useState(false);
 
-  const fetchMessages = async () => {
+  const fetchMessages = useCallback(async () => {
     try {
-      setLoading(true);
+      const response = await axiosInstance.get(
+        "/messages/conversation?markRead=true"
+      );
+
+      setMessages(response.data.messages || []);
       setError("");
       setUpgradeRequired(false);
 
-      const response = await axiosInstance.get("/messages/conversation?markRead=true");
-
-      setMessages(response.data.messages || []);
-
-      // Refresh badge after incoming messages are marked as read
       if (onUnreadCountChange) {
         await onUnreadCountChange();
       }
@@ -44,11 +43,47 @@ export default function ClientMessages({ onUnreadCountChange }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [onUnreadCountChange]);
 
+  // Load messages
   useEffect(() => {
-    fetchMessages();
-  }, []);
+  let cancelled = false;
+
+  axiosInstance
+    .get("/messages/conversation?markRead=true")
+    .then(async (response) => {
+      if (cancelled) return;
+
+      setMessages(response.data.messages || []);
+      setError("");
+      setUpgradeRequired(false);
+
+      if (onUnreadCountChange) {
+        await onUnreadCountChange();
+      }
+    })
+    .catch((err) => {
+      if (cancelled) return;
+
+      if (err.response?.data?.code === "UPGRADE_REQUIRED") {
+        setUpgradeRequired(true);
+        setMessages([]);
+      } else {
+        setError(
+          err.response?.data?.message || "Unable to load messages."
+        );
+      }
+    })
+    .finally(() => {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, [onUnreadCountChange]);
 
   // Real-time messages
   useEffect(() => {
@@ -61,28 +96,36 @@ export default function ClientMessages({ onUnreadCountChange }) {
     socketRef.current = socket;
 
     const handleNewMessage = () => {
-      // Fetching the conversation also marks incoming messages as read
       fetchMessages();
     };
 
-    socket.on("new-message", handleNewMessage);
-
-    socket.on("connect_error", (err) => {
+    const handleConnectError = (err) => {
       console.error("Socket connection error:", err.message);
-    });
+    };
+
+    socket.on("new-message", handleNewMessage);
+    socket.on("connect_error", handleConnectError);
 
     return () => {
       socket.off("new-message", handleNewMessage);
+      socket.off("connect_error", handleConnectError);
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [token, upgradeRequired]);
+  }, [token, upgradeRequired, fetchMessages]);
 
+  // Scroll to latest message
   useEffect(() => {
     bottomRef.current?.scrollIntoView({
       behavior: "smooth",
     });
   }, [messages]);
+
+  const handleRefresh = () => {
+    setLoading(true);
+    setError("");
+    fetchMessages();
+  };
 
   const handleSend = async (e) => {
     e.preventDefault();
@@ -148,7 +191,7 @@ export default function ClientMessages({ onUnreadCountChange }) {
 
           <button
             type="button"
-            onClick={fetchMessages}
+            onClick={handleRefresh}
             disabled={loading}
           >
             Refresh

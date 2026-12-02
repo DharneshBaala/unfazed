@@ -140,90 +140,78 @@ export default function BookingPage() {
     setSuccess("");
   };
 
+const { therapistId, sessionDate, startTime, endTime } = formData;
+
+const availabilityInputValid =
+  therapistId &&
+  sessionDate &&
+  startTime &&
+  endTime &&
+  sessionDate >= getTodayDate() &&
+  startTime < endTime;
   // Automatically check availability
-  useEffect(() => {
-    const { therapistId, sessionDate, startTime, endTime } = formData;
+useEffect(() => {
+  if (!availabilityInputValid) {
+    return;
+  }
 
-    if (!therapistId || !sessionDate || !startTime || !endTime) {
-      setAvailability({
-        status: "idle",
-        message: "",
+  let cancelled = false;
+
+  const checkAvailability = async () => {
+    setAvailability({
+      status: "checking",
+      message: "Checking appointment availability...",
+    });
+
+    try {
+      const response = await axiosInstance.get("/scheduling/availability", {
+        params: {
+          therapistId,
+          sessionDate,
+          startTime,
+          endTime,
+        },
       });
-      return;
+
+      if (cancelled) return;
+
+      setAvailability({
+        status: response.data.available ? "available" : "unavailable",
+        message:
+          response.data.message ||
+          (response.data.available
+            ? "This time slot is available."
+            : "This time slot is unavailable."),
+      });
+    } catch (err) {
+      if (cancelled) return;
+
+      console.error(
+        "Availability check error:",
+        err.response?.data || err.message
+      );
+
+      setAvailability({
+        status: "error",
+        message:
+          err.response?.data?.message ||
+          "Unable to check availability. Please try again.",
+      });
     }
+  };
 
-    if (sessionDate < getTodayDate()) {
-      setAvailability({
-        status: "unavailable",
-        message: "Please select today or a future date.",
-      });
-      return;
-    }
+  checkAvailability();
 
-    if (startTime >= endTime) {
-      setAvailability({
-        status: "unavailable",
-        message: "End time must be later than start time.",
-      });
-      return;
-    }
-
-    let cancelled = false;
-
-    const checkAvailability = async () => {
-      setAvailability({
-        status: "checking",
-        message: "Checking appointment availability...",
-      });
-
-      try {
-        const response = await axiosInstance.get("/scheduling/availability", {
-          params: {
-            therapistId,
-            sessionDate,
-            startTime,
-            endTime,
-          },
-        });
-
-        if (cancelled) return;
-
-        setAvailability({
-          status: response.data.available ? "available" : "unavailable",
-          message:
-            response.data.message ||
-            (response.data.available
-              ? "This time slot is available."
-              : "This time slot is unavailable."),
-        });
-      } catch (err) {
-        if (cancelled) return;
-
-        console.error(
-          "Availability check error:",
-          err.response?.data || err.message,
-        );
-
-        setAvailability({
-          status: "error",
-          message:
-            err.response?.data?.message ||
-            "Unable to check availability. Please try again.",
-        });
-      }
-    };
-
-    checkAvailability();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    formData.therapistId,
-    formData.sessionDate,
-    formData.startTime,
-    formData.endTime,
-  ]);
+  return () => {
+    cancelled = true;
+  };
+}, [
+  availabilityInputValid,
+  therapistId,
+  sessionDate,
+  startTime,
+  endTime,
+]);
 
   // Submit appointment
   const handleSubmit = async (e) => {
@@ -390,7 +378,21 @@ export default function BookingPage() {
                   onChange={handleChange}
                   required
                 />
+                 {therapistId && sessionDate && startTime && endTime && (
+  <>
+    {sessionDate < getTodayDate() && (
+      <div className="booking-availability unavailable" role="alert">
+        Please select today or a future date.
+      </div>
+    )}
 
+    {startTime >= endTime && (
+      <div className="booking-availability unavailable" role="alert">
+        End time must be later than start time.
+      </div>
+    )}
+  </>
+)}
                 {availability.status !== "idle" && (
                   <div
                     className={`booking-availability ${availability.status}`}

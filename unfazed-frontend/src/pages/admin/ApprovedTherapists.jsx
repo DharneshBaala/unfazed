@@ -13,30 +13,36 @@ export default function ApprovedTherapists() {
   const [uploadingId, setUploadingId] = useState(null);
   const [selectedFiles, setSelectedFiles] = useState({});
 
-  const fetchTherapists = async () => {
-    try {
+  const fetchTherapists = async (isInitialLoad = false) => {
+  try {
+    if (!isInitialLoad) {
       setError("");
-
-      const [activeResponse, inactiveResponse] = await Promise.all([
-        axiosInstance.get("/admin/therapists/approved"),
-        axiosInstance.get("/admin/therapists/inactive"),
-      ]);
-
-      setTherapists(activeResponse.data.therapists || []);
-      setInactiveTherapists(inactiveResponse.data.therapists || []);
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Unable to load therapists."
-      );
-    } finally {
-      setLoading(false);
     }
+
+    const [activeResponse, inactiveResponse] = await Promise.all([
+      axiosInstance.get("/admin/therapists/approved"),
+      axiosInstance.get("/admin/therapists/inactive"),
+    ]);
+
+    setTherapists(activeResponse.data.therapists || []);
+    setInactiveTherapists(inactiveResponse.data.therapists || []);
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+        "Unable to load therapists."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
+useEffect(() => {
+  const loadTherapists = async () => {
+    await fetchTherapists(true);
   };
 
-  useEffect(() => {
-    fetchTherapists();
-  }, []);
+  loadTherapists();
+}, []);
 
   const handleStatusChange = async (therapist, accountStatus) => {
     const action =

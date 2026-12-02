@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import axiosInstance from "../../api/axiosInstance";
 import "./Notes.css";
 
@@ -30,39 +30,58 @@ export default function Notes() {
   const [editingNoteId, setEditingNoteId] = useState(null);
 
   // Fetch therapist notes
-  const fetchNotes = async () => {
-    try {
-      setError("");
+ const fetchNotes = useCallback(async () => {
+  try {
+    const response = await axiosInstance.get("/notes/therapist-notes");
+    setNotes(response.data.notes || []);
+    setError("");
+  } catch (err) {
+    setError(err.response?.data?.message || "Unable to load notes.");
+  } finally {
+    setLoading(false);
+  }
+}, []);
 
-      const response = await axiosInstance.get("/notes/therapist-notes");
 
-      setNotes(response.data.notes || []);
-    } catch (err) {
-      setError(err.response?.data?.message || "Unable to load notes.");
-    } finally {
-      setLoading(false);
+useEffect(() => {
+  let cancelled = false;
+
+  const loadInitialData = async () => {
+    const [notesResult, clientsResult] = await Promise.allSettled([
+      axiosInstance.get("/notes/therapist-notes"),
+      axiosInstance.get("/therapists/my-clients"),
+    ]);
+
+    if (cancelled) return;
+
+    if (notesResult.status === "fulfilled") {
+      setNotes(notesResult.value.data.notes || []);
+    } else {
+      setError(
+        notesResult.reason?.response?.data?.message ||
+          "Unable to load notes."
+      );
     }
+
+    if (clientsResult.status === "fulfilled") {
+      setClients(clientsResult.value.data.clients || []);
+    } else {
+      setError(
+        clientsResult.reason?.response?.data?.message ||
+          "Unable to load your clients."
+      );
+    }
+
+    setLoading(false);
+    setClientsLoading(false);
   };
 
-  // Fetch assigned clients
-  const fetchClients = async () => {
-    try {
-      setClientsLoading(true);
+  loadInitialData();
 
-      const response = await axiosInstance.get("/therapists/my-clients");
-
-      setClients(response.data.clients || []);
-    } catch (err) {
-      setError(err.response?.data?.message || "Unable to load your clients.");
-    } finally {
-      setClientsLoading(false);
-    }
+  return () => {
+    cancelled = true;
   };
-
-  useEffect(() => {
-    fetchNotes();
-    fetchClients();
-  }, []);
+}, []);
 
   // Handle form changes
   const handleChange = (e) => {

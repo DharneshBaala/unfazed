@@ -1,7 +1,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import axiosInstance from "../../api/axiosInstance";
 import { createSocketConnection } from "../../socket";
 import "./TherapistSidebar.css";
@@ -33,9 +33,10 @@ export default function TherapistSidebar() {
   const fetchUnreadCount = useCallback(async () => {
     try {
       const response = await axiosInstance.get("/notifications");
-      setUnreadCount(response.data.unreadCount || 0);
+      return response.data.unreadCount ?? 0;
     } catch (error) {
       console.error("Unable to fetch unread notifications:", error);
+      return null;
     }
   }, []);
 
@@ -43,15 +44,35 @@ export default function TherapistSidebar() {
   const fetchUnreadMessageCount = useCallback(async () => {
     try {
       const response = await axiosInstance.get("/messages/unread-count");
-      setUnreadMessageCount(response.data.unreadCount || 0);
+      return response.data.unreadCount ?? 0;
     } catch (error) {
       console.error("Unable to fetch unread messages:", error);
+      return null;
     }
   }, []);
 
+  // Fetch initial unread counts
   useEffect(() => {
-    fetchUnreadCount();
-    fetchUnreadMessageCount();
+    let active = true;
+
+    Promise.all([
+      fetchUnreadCount(),
+      fetchUnreadMessageCount(),
+    ]).then(([notificationCount, messageCount]) => {
+      if (!active) return;
+
+      if (notificationCount !== null) {
+        setUnreadCount(notificationCount);
+      }
+
+      if (messageCount !== null) {
+        setUnreadMessageCount(messageCount);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
   }, [fetchUnreadCount, fetchUnreadMessageCount]);
 
   // Listen for new messages in real time
@@ -63,7 +84,11 @@ export default function TherapistSidebar() {
     if (!socket) return;
 
     const handleNewMessage = () => {
-      fetchUnreadMessageCount();
+      fetchUnreadMessageCount().then((count) => {
+        if (count !== null) {
+          setUnreadMessageCount(count);
+        }
+      });
     };
 
     socket.on("new-message", handleNewMessage);
@@ -74,23 +99,28 @@ export default function TherapistSidebar() {
     };
   }, [token, fetchUnreadMessageCount]);
 
+  // Listen for unread message updates
   useEffect(() => {
-  const handleUnreadMessagesUpdated = () => {
-    fetchUnreadMessageCount();
-  };
+    const handleUnreadMessagesUpdated = () => {
+      fetchUnreadMessageCount().then((count) => {
+        if (count !== null) {
+          setUnreadMessageCount(count);
+        }
+      });
+    };
 
-  window.addEventListener(
-    "unread-messages-updated",
-    handleUnreadMessagesUpdated
-  );
-
-  return () => {
-    window.removeEventListener(
+    window.addEventListener(
       "unread-messages-updated",
       handleUnreadMessagesUpdated
     );
-  };
-}, [fetchUnreadMessageCount]);
+
+    return () => {
+      window.removeEventListener(
+        "unread-messages-updated",
+        handleUnreadMessagesUpdated
+      );
+    };
+  }, [fetchUnreadMessageCount]);
 
   const handleLogout = () => {
     setMenuOpen(false);
@@ -160,11 +190,12 @@ export default function TherapistSidebar() {
                   </span>
                 )}
 
-              {item.label === "Notifications" && unreadCount > 0 && (
-                <span className="therapist-notification-badge">
-                  {unreadCount}
-                </span>
-              )}
+              {item.label === "Notifications" &&
+                unreadCount > 0 && (
+                  <span className="therapist-notification-badge">
+                    {unreadCount}
+                  </span>
+                )}
             </NavLink>
           ))}
         </nav>
@@ -189,4 +220,3 @@ export default function TherapistSidebar() {
     </>
   );
 }
-

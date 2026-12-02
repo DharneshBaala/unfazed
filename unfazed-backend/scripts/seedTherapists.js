@@ -1,9 +1,9 @@
 
+import "dotenv/config";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
-import Therapist from "../src/models/Therapist.js";
 
-dotenv.config();
+import connectDB from "../src/config/db.js";
+import Therapist from "../src/models/Therapist.js";
 
 const therapistUpdates = [
   {
@@ -34,7 +34,7 @@ const therapistUpdates = [
 
 const updateTherapists = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await connectDB();
 
     for (const data of therapistUpdates) {
       const { email, ...updates } = data;
@@ -53,9 +53,12 @@ const updateTherapists = async () => {
 
     console.log("Therapist profile updates completed.");
   } catch (error) {
-    console.error("Update error:", error.message);
+    console.error("Therapist update error:", error.message);
+    process.exitCode = 1;
   } finally {
-    await mongoose.disconnect();
+    if (mongoose.connection.readyState !== 0) {
+      await mongoose.disconnect();
+    }
   }
 };
 

@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from "react";
+
+import { createContext, useState } from "react";
 
 const AuthContext = createContext();
 
@@ -25,7 +26,6 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem("user", JSON.stringify(userData));
   };
 
-  
   const logout = () => {
     setUser(null);
     setToken(null);
@@ -48,7 +48,5 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
-
-export const useAuth = () => useContext(AuthContext);
 
 export default AuthContext;

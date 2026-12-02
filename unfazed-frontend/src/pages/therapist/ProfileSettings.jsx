@@ -1,47 +1,33 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../../api/axiosInstance";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import "./ProfileSettings.css";
 
 export default function ProfileSettings() {
   const { user, token, login } = useAuth();
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    specialization: "",
-    qualification: "",
-    experience: "",
-    bio: "",
-    practiceName: "",
-  });
+ const [formData, setFormData] = useState(() => ({
+  name: user?.name || "",
+  email: user?.email || "",
+  phone: user?.phone || "",
+  specialization: Array.isArray(user?.specialization)
+    ? user.specialization.join(", ")
+    : user?.specialization || "",
+  qualification: user?.qualification || "",
+  experience: user?.experience ?? "",
+  bio: user?.bio || "",
+  practiceName: user?.practiceName || "",
+}));
 
-  const [loading, setLoading] = useState(true);
+
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [upgradeRequired, setUpgradeRequired] = useState(false);
 
-  useEffect(() => {
-    setFormData({
-      name: user?.name || "",
-      email: user?.email || "",
-      phone: user?.phone || "",
-      specialization: Array.isArray(user?.specialization)
-        ? user.specialization.join(", ")
-        : user?.specialization || "",
-      qualification: user?.qualification || "",
-      experience: user?.experience ?? "",
-      bio: user?.bio || "",
-      practiceName: user?.practiceName || "",
-    });
-
-    setLoading(false);
-  }, [user]);
 
   const handleChange = (e) => {
     setFormData({
@@ -99,9 +85,7 @@ export default function ProfileSettings() {
     }
   };
 
-  if (loading) {
-    return <div className="therapist-profile">Loading profile...</div>;
-  }
+
 
   if (upgradeRequired) {
     return (

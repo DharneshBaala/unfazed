@@ -32,8 +32,37 @@ export default function Schedule() {
   }, []);
 
   useEffect(() => {
-    fetchSessions();
-  }, [fetchSessions]);
+  let cancelled = false;
+
+  const loadSessions = async () => {
+    try {
+      const response = await axiosInstance.get(
+        "/scheduling/therapist-sessions"
+      );
+
+      if (!cancelled) {
+        setSessions(response.data.sessions || []);
+        setError("");
+      }
+    } catch (err) {
+      if (!cancelled) {
+        setError(
+          err.response?.data?.message || "Unable to load appointments."
+        );
+      }
+    } finally {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    }
+  };
+
+  loadSessions();
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   const handleConfirm = async (sessionId) => {
     try {

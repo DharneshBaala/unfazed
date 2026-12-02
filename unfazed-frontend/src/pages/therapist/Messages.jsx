@@ -1,8 +1,7 @@
-
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../../api/axiosInstance";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import { createSocketConnection } from "../../socket";
 import "./Messages.css";
 
@@ -38,8 +37,11 @@ export default function Messages() {
         setClients(loadedClients);
 
         if (loadedClients.length > 0) {
-          setSelectedClient(loadedClients[0]._id);
-        }
+  setLoading(true);
+  setSelectedClient(loadedClients[0]._id);
+} else {
+  setLoading(false);
+}
       } catch (err) {
         setError(
           err.response?.data?.message ||
@@ -54,45 +56,77 @@ export default function Messages() {
   }, []);
 
   // Load selected client's conversation
-  const fetchMessages = async () => {
-    if (!selectedClient) return;
+  const fetchMessages = useCallback(async () => {
+  if (!selectedClient) return;
 
+  try {
+    const response = await axiosInstance.get(
+      `/messages/conversation?clientId=${selectedClient}&markRead=true`
+    );
+
+    setMessages(response.data.messages || []);
+    setError("");
+    setUpgradeRequired(false);
+
+    window.dispatchEvent(new Event("unread-messages-updated"));
+  } catch (err) {
+    if (err.response?.data?.code === "UPGRADE_REQUIRED") {
+      setUpgradeRequired(true);
+      setMessages([]);
+    } else {
+      setError(
+        err.response?.data?.message || "Unable to load messages."
+      );
+      setMessages([]);
+    }
+  } finally {
+    setLoading(false);
+  }
+}, [selectedClient]);
+
+useEffect(() => {
+  if (!selectedClient) return;
+
+  let cancelled = false;
+
+  const loadMessages = async () => {
     try {
-      setLoading(true);
+      const response = await axiosInstance.get(
+        `/messages/conversation?clientId=${selectedClient}&markRead=true`
+      );
+
+      if (cancelled) return;
+
+      setMessages(response.data.messages || []);
       setError("");
       setUpgradeRequired(false);
 
-      const response = await axiosInstance.get(
-  `/messages/conversation?clientId=${selectedClient}&markRead=true`
-);
-
-setMessages(response.data.messages || []);
-
-// Tell the therapist sidebar to refresh the unread badge
-window.dispatchEvent(new Event("unread-messages-updated"));
+      window.dispatchEvent(new Event("unread-messages-updated"));
     } catch (err) {
+      if (cancelled) return;
+
       if (err.response?.data?.code === "UPGRADE_REQUIRED") {
         setUpgradeRequired(true);
         setMessages([]);
       } else {
         setError(
-          err.response?.data?.message ||
-            "Unable to load messages."
+          err.response?.data?.message || "Unable to load messages."
         );
         setMessages([]);
       }
     } finally {
-      setLoading(false);
+      if (!cancelled) {
+        setLoading(false);
+      }
     }
   };
 
-  useEffect(() => {
-    setMessages([]);
+  loadMessages();
 
-    if (selectedClient) {
-      fetchMessages();
-    }
-  }, [selectedClient]);
+  return () => {
+    cancelled = true;
+  };
+}, [selectedClient]);
 
   // Real-time Socket.IO connection
   useEffect(() => {
@@ -128,7 +162,7 @@ window.dispatchEvent(new Event("unread-messages-updated"));
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [token, selectedClient, upgradeRequired]);
+  }, [token, selectedClient, upgradeRequired, fetchMessages]);
 
   // Scroll to latest message
   useEffect(() => {
@@ -208,7 +242,10 @@ window.dispatchEvent(new Event("unread-messages-updated"));
 
           <button
             type="button"
-            onClick={fetchMessages}
+         onClick={() => {
+  setLoading(true);
+  fetchMessages();
+}}
             disabled={loading || !selectedClient}
           >
             Refresh
@@ -223,7 +260,12 @@ window.dispatchEvent(new Event("unread-messages-updated"));
           <select
             id="message-client"
             value={selectedClient}
-            onChange={(e) => setSelectedClient(e.target.value)}
+            onChange={(e) => {
+  setMessages([]);
+  setError("");
+  setLoading(true);
+  setSelectedClient(e.target.value);
+}}
             disabled={clientsLoading || clients.length === 0}
           >
             <option value="">Choose a client</option>

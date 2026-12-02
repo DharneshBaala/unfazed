@@ -29,8 +29,34 @@ export default function Notifications() {
   }, []);
 
   useEffect(() => {
-    fetchNotifications();
-  }, [fetchNotifications]);
+  let cancelled = false;
+
+  axiosInstance
+    .get("/notifications")
+    .then((response) => {
+      if (cancelled) return;
+
+      setNotifications(response.data.notifications || []);
+      setUnreadCount(response.data.unreadCount || 0);
+    })
+    .catch((error) => {
+      if (cancelled) return;
+
+      setError(
+        error.response?.data?.message ||
+          "Unable to load notifications."
+      );
+    })
+    .finally(() => {
+      if (!cancelled) {
+        setLoading(false);
+      }
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   const handleMarkAsRead = async (notificationId) => {
     try {
@@ -39,7 +65,7 @@ export default function Notifications() {
       );
 
       await fetchNotifications();
-    } catch (err) {
+    } catch{
       setError("Unable to mark notification as read.");
     }
   };
@@ -49,7 +75,7 @@ export default function Notifications() {
       await axiosInstance.patch("/notifications/read-all");
 
       await fetchNotifications();
-    } catch (err) {
+    } catch{
       setError("Unable to mark notifications as read.");
     }
   };

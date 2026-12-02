@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { useSearchParams, useNavigate, useLocation } from "react-router-dom";
-
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import axiosInstance from "../../api/axiosInstance";
 import { createSocketConnection } from "../../socket";
 import ClientMessages from "./ClientMessages";
@@ -29,8 +28,7 @@ const MENU = [
 ];
 
 export default function ClientPortal() {
-  const { user, logout, token } = useAuth();
-
+  const { user, token } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -49,7 +47,7 @@ export default function ClientPortal() {
   const [therapist, setTherapist] = useState(null);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [notificationLoading, setNotificationLoading] = useState(false);
+  const [notificationLoading, setNotificationLoading] = useState(true);
 
   const [therapistLoading, setTherapistLoading] = useState(false);
   const [therapistError, setTherapistError] = useState("");
@@ -76,9 +74,32 @@ export default function ClientPortal() {
     }
   }, []);
 
-  useEffect(() => {
-    fetchSessions();
-  }, [fetchSessions]);
+ useEffect(() => {
+  let cancelled = false;
+
+  axiosInstance
+    .get("/scheduling/my-sessions")
+    .then((response) => {
+      if (cancelled) return;
+
+      setSessions(response.data.sessions || []);
+      setError("");
+    })
+    .catch((err) => {
+      if (cancelled) return;
+
+      setError(
+        err.response?.data?.message || "Unable to load your appointments."
+      );
+    })
+    .finally(() => {
+      if (!cancelled) setLoading(false);
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   // Cancel client's own appointment
   const handleCancelSession = async (sessionId) => {
@@ -183,8 +204,25 @@ useEffect(() => {
 }, [token, fetchUnreadMessageCount]);
 
 useEffect(() => {
-  fetchUnreadMessageCount();
-}, [fetchUnreadMessageCount]);
+  let cancelled = false;
+
+  axiosInstance
+    .get("/messages/unread-count")
+    .then((response) => {
+      if (!cancelled) {
+        setUnreadMessageCount(response.data.unreadCount || 0);
+      }
+    })
+    .catch((error) => {
+      if (!cancelled) {
+        console.error("Unable to fetch unread message count:", error);
+      }
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   // Fetch client notifications
   const fetchNotifications = useCallback(async () => {
@@ -202,9 +240,30 @@ useEffect(() => {
     }
   }, []);
 
-  useEffect(() => {
-    fetchNotifications();
-  }, [fetchNotifications]);
+ useEffect(() => {
+  let cancelled = false;
+
+  axiosInstance
+    .get("/notifications")
+    .then((response) => {
+      if (cancelled) return;
+
+      setNotifications(response.data.notifications || []);
+      setUnreadCount(response.data.unreadCount || 0);
+    })
+    .catch((error) => {
+      if (!cancelled) {
+        console.error("Unable to fetch notifications:", error);
+      }
+    })
+    .finally(() => {
+      if (!cancelled) setNotificationLoading(false);
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   // Mark an individual notification as read
   const handleMarkNotificationRead = async (notificationId) => {

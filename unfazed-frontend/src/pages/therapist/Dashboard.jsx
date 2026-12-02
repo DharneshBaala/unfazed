@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import axiosInstance from "../../api/axiosInstance";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import "./Dashboard.css";
 
 export default function Dashboard() {
