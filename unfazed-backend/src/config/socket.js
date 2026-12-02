@@ -5,14 +5,23 @@ import Client from "../models/Client.js";
 
 let io;
 
+
 export const initializeSocket = (httpServer) => {
+  const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL,
+  ].filter(Boolean);
+
   io = new Server(httpServer, {
     cors: {
-      origin: process.env.CLIENT_URL || "http://localhost:5173",
+      origin: allowedOrigins,
       methods: ["GET", "POST"],
       credentials: true,
     },
   });
+
+  // Keep your existing authentication middleware and connection logic below.
+
 
   // Authenticate every Socket.IO connection
   io.use(async (socket, next) => {

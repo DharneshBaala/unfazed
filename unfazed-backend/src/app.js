@@ -19,14 +19,16 @@ import { handlePaymentWebhook } from "./controllers/paymentController.js";
 
 const app = express();
 
+// Allowed frontend origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
 
-// Middleware
+// CORS configuration
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://unfazed-rose-two.vercel.app",
-    ],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
